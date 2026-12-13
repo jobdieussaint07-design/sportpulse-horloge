@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sportpulse-clock-v2';
+const CACHE_NAME = 'sportpulse-clock-v3';
 const APP_FILES = [
   './index.html',
   './horloge.html',

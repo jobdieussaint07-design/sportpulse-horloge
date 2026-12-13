@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sportpulse-clock-v3';
+const CACHE_NAME = 'sportpulse-clock-v4';
 const APP_FILES = [
   './index.html',
   './horloge.html',
@@ -9,7 +9,13 @@ const APP_FILES = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES)));
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.addAll(
+        APP_FILES.map((file) => new Request(new URL(file, self.registration.scope), { cache: 'reload' }))
+      )
+    )
+  );
   self.skipWaiting();
 });
 

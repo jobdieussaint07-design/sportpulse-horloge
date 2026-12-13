@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09131f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SportPulse">
+  <title>SportPulse — Horloge parlante</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="horloge.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="app.html" aria-label="Retour au tableau de bord SportPulse">
+      <span class="brand-mark">SP</span>
+      <span>SPORT<strong>PULSE</strong></span>
+    </a>
+    <a class="back-link" href="app.html">← Tableau de bord</a>
+  </header>
+
+  <main class="clock-app">
+    <section class="clock-card" aria-labelledby="pageTitle">
+      <p class="eyebrow"><span class="live-dot"></span> Votre horloge parlante</p>
+      <h1 id="pageTitle">L'heure, tout simplement.</h1>
+      <time class="clock" id="clock" aria-label="Heure actuelle">--:--:--</time>
+      <p class="date" id="date"></p>
+
+      <div class="status" id="status" role="status" aria-live="polite">
+        Annonces désactivées
+      </div>
+
+      <div class="actions">
+        <button class="primary-button" id="toggleAnnouncements" type="button">Activer les annonces</button>
+        <button class="secondary-button" id="speakNow" type="button">🔊 Écouter l'heure</button>
+      </div>
+
+      <p class="hint">Gardez cette page ouverte pour recevoir les annonces à l'heure choisie.</p>
+    </section>
+
+    <section class="settings-card" aria-labelledby="settingsTitle">
+      <div class="section-heading">
+        <span class="settings-icon" aria-hidden="true">⚙</span>
+        <div>
+          <h2 id="settingsTitle">Réglages vocaux</h2>
+          <p>Personnalisez vos annonces.</p>
+        </div>
+      </div>
+
+      <label class="field-label" for="interval">Fréquence des annonces</label>
+      <select id="interval">
+        <option value="15">Toutes les 15 minutes</option>
+        <option value="30">Toutes les 30 minutes</option>
+        <option value="60" selected>Toutes les heures</option>
+      </select>
+
+      <label class="field-label" for="voice">Voix</label>
+      <select id="voice">
+        <option value="">Voix française par défaut</option>
+      </select>
+
+      <div class="info-note">
+        <span aria-hidden="true">i</span>
+        <p>La voix dépend des voix installées sur votre appareil et de la prise en charge du navigateur.</p>
+      </div>
+    </section>
+
+    <p class="privacy-note">Aucun compte requis. La synthèse vocale s'effectue dans votre navigateur.</p>
+  </main>
+
+  <script src="horloge.js"></script>
+</body>
+</html>
